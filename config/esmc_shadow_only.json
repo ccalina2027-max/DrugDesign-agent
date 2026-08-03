@@ -1,0 +1,429 @@
+{
+  "project": {
+    "name": "DrugDesign Agent VHH",
+    "target": "PVRIG",
+    "ligand": "PVRL2",
+    "intended_mechanism": "block_PVRIG_PVRL2",
+    "molecular_format": "monomeric_VHH",
+    "blocking_module_status": "deferred_pending_research"
+  },
+  "workflow": {
+    "pipeline_version": "0.3.0-esmc-shadow",
+    "fail_fast": false,
+    "replaceable_models": true,
+    "parameters_from_config": true,
+    "model_artifact_root": "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/interim/model_outputs",
+    "tool_order": [
+      "sequence_qc",
+      "esmc_sequence_risk"
+    ]
+  },
+  "sequence_qc": {
+    "minimum_length": 105,
+    "maximum_length": 150,
+    "minimum_cysteines": 2,
+    "allowed_amino_acids": "ACDEFGHIKLMNPQRSTVWY",
+    "n_glycosylation_motif_is_warning": true
+  },
+  "models": {
+    "anarcii": {
+      "enabled": true,
+      "integration_state": "ready",
+      "version": "2.0.6",
+      "python": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/anarcii/bin/python",
+      "timeout_seconds": 900,
+      "required_paths": [],
+      "parameters": {
+        "seq_type": "vhh",
+        "scheme": "imgt",
+        "mode": "accuracy",
+        "batch_size": 32,
+        "cpu": false,
+        "ncpu": 8
+      },
+      "thresholds": {
+        "minimum_numbering_score": 19.0
+      },
+      "paths": {},
+      "source": {
+        "package": "https://pypi.org/project/anarcii/2.0.6/",
+        "repository": "https://github.com/oxpig/ANARCII",
+        "paper": "https://doi.org/10.1093/bioadv/vbae202"
+      },
+      "license": "BSD-3-Clause"
+    },
+    "boltz2": {
+      "enabled": true,
+      "integration_state": "ready",
+      "version": "2.2.1",
+      "python": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/boltz2/bin/python",
+      "timeout_seconds": 7200,
+      "required_paths": [
+        "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/boltz2/bin/boltz",
+        "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/processed/targets/PVRIG_Q6DKI7_41-172.fasta"
+      ],
+      "required_files": [
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/weights/boltz2/boltz2_conf.ckpt",
+          "minimum_bytes": 2200000000,
+          "sha256": "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1"
+        },
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/weights/boltz2/mols.tar",
+          "minimum_bytes": 1855662080,
+          "sha256": "39e076d96dbec6b4e86982bbda16f3a53a2a60c9bdc17828d88f6f9a0c7d1fd7"
+        }
+      ],
+      "parameters": {
+        "model": "boltz2",
+        "recycling_steps": 3,
+        "diffusion_samples": 1,
+        "sampling_steps": 200,
+        "seed": 1,
+        "no_kernels": true,
+        "msa_mode": "single_sequence_no_external_server"
+      },
+      "thresholds": {
+        "complex_confidence_warning": 0.5,
+        "interface_iptm_warning": 0.5
+      },
+      "paths": {
+        "target_fasta": "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/processed/targets/PVRIG_Q6DKI7_41-172.fasta"
+      },
+      "environment": {
+        "HF_HOME": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/cache/huggingface",
+        "TORCH_HOME": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/cache/torch",
+        "BOLTZ_CACHE": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/weights/boltz2"
+      },
+      "source": {
+        "package": "https://pypi.org/project/boltz/2.2.1/",
+        "repository": "https://github.com/jwohlwend/boltz",
+        "paper": "https://doi.org/10.1101/2025.06.14.659707",
+        "weights": "https://huggingface.co/boltz-community/boltz-2/tree/main",
+        "weights_transport": "https://hf-mirror.com/boltz-community/boltz-2",
+        "weights_identity": "exact_bytes_and_sha256_match_official_huggingface_lfs"
+      },
+      "license": "MIT"
+    },
+    "nanobind": {
+      "enabled": true,
+      "integration_state": "ready",
+      "version": "git-6cd50221ce38d7a2aabf076dafe0584ae3dcf7f7",
+      "python": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/nanobind/bin/python",
+      "timeout_seconds": 3600,
+      "required_paths": [
+        "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/repos/NanoBind-6cd50221ce38d7a2aabf076dafe0584ae3dcf7f7",
+        "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/processed/targets/PVRIG_Q6DKI7_41-172.fasta"
+      ],
+      "required_files": [
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/repos/NanoBind-6cd50221ce38d7a2aabf076dafe0584ae3dcf7f7/output/checkpoint/NanoBind_pair_100.model",
+          "minimum_bytes": 42011686,
+          "sha256": "a22f4b232cec6071a97eb7d17283d6f12c9acf41331f99ca5461a5093d95c3ad"
+        }
+      ],
+      "parameters": {
+        "model": "NanoBind-affi",
+        "output_semantics": "affinity_range_not_point_Kd"
+      },
+      "thresholds": {},
+      "paths": {
+        "repository": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/repos/NanoBind-6cd50221ce38d7a2aabf076dafe0584ae3dcf7f7",
+        "entrypoint": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/repos/NanoBind-6cd50221ce38d7a2aabf076dafe0584ae3dcf7f7/predict_affi.py",
+        "checkpoint": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/repos/NanoBind-6cd50221ce38d7a2aabf076dafe0584ae3dcf7f7/output/checkpoint/NanoBind_pair_100.model",
+        "target_fasta": "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/processed/targets/PVRIG_Q6DKI7_41-172.fasta"
+      },
+      "source": {
+        "repository": "https://github.com/zhaosq17/NanoBind",
+        "repository_commit": "6cd50221ce38d7a2aabf076dafe0584ae3dcf7f7",
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13287458/"
+      },
+      "license": "unknown_repository_has_no_detected_license"
+    },
+    "rp3net": {
+      "enabled": true,
+      "integration_state": "ready",
+      "version": "0.0.2",
+      "python": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/rp3net/bin/python",
+      "timeout_seconds": 1800,
+      "required_paths": [],
+      "required_files": [
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/weights/rp3net/rp3net_v0.1_d.ckpt",
+          "minimum_bytes": 2614659348,
+          "sha256": "443743bd031689aaf17dc6f7c22c5da3d23cf87b38e10341f114b27d651e6d2b"
+        }
+      ],
+      "parameters": {
+        "host": "E. coli",
+        "device": "auto"
+      },
+      "thresholds": {
+        "expression_probability_pass": 0.5
+      },
+      "paths": {
+        "checkpoint": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/weights/rp3net/rp3net_v0.1_d.ckpt"
+      },
+      "source": {
+        "package": "https://pypi.org/project/RP3Net/0.0.2/",
+        "repository": "https://github.com/RP3Net/RP3Net",
+        "checkpoints": "https://ftp.ebi.ac.uk/pub/software/RP3Net/v0.1/checkpoints/",
+        "paper": "https://doi.org/10.1101/2025.05.13.652824"
+      },
+      "license": "MIT"
+    },
+    "tnp": {
+      "enabled": true,
+      "integration_state": "ready",
+      "version": "git-29dcac72f1380e8538e8870f45a699d3c6156162",
+      "python": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/tnp/bin/python",
+      "timeout_seconds": 1800,
+      "required_paths": [
+        "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/tnp/bin/TNP",
+        "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/tnp/bin/NanoBodyBuilder2",
+        "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/tnp/bin/mkdssp"
+      ],
+      "required_files": [
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/tnp/lib/python3.10/site-packages/ImmuneBuilder/trained_model/nanobody_model_1",
+          "minimum_bytes": 61050011,
+          "sha256": "2f8f398a95e2fd3fe38527415471a60346cb131864a1a4ef081e11816d74e995"
+        },
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/tnp/lib/python3.10/site-packages/ImmuneBuilder/trained_model/nanobody_model_2",
+          "minimum_bytes": 214267291,
+          "sha256": "41c163511ad20d1aa67fbd50f64ced9a25381d0618847b16a19d5e14df73297e"
+        },
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/tnp/lib/python3.10/site-packages/ImmuneBuilder/trained_model/nanobody_model_3",
+          "minimum_bytes": 214267291,
+          "sha256": "8de57b3f0b6b89acb0e87fc7b647522666dd90e86ed3138417cbcd785c982c4d"
+        },
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/tnp/lib/python3.10/site-packages/ImmuneBuilder/trained_model/nanobody_model_4",
+          "minimum_bytes": 214267291,
+          "sha256": "96f3cfba8de00e4c833bc73efa821f6022ed65e951a4289c7e3b5409527964e0"
+        }
+      ],
+      "parameters": {
+        "structure_builder": "NanoBodyBuilder2",
+        "calibration_set": "36_clinical_stage_nanobodies"
+      },
+      "thresholds": {
+        "developability_risk_count_warning": 1,
+        "threshold_status": "official_source_traffic_light_thresholds"
+      },
+      "paths": {},
+      "environment": {
+        "PATH": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/tnp/bin:/usr/bin:/bin",
+        "XDG_CACHE_HOME": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/cache/xdg",
+        "TMPDIR": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/cache/tmp"
+      },
+      "source": {
+        "repository": "https://github.com/oxpig/TNP",
+        "repository_commit": "29dcac72f1380e8538e8870f45a699d3c6156162",
+        "paper": "https://doi.org/10.1101/2025.08.11.669635",
+        "structure_weights": "https://doi.org/10.5281/zenodo.7258553"
+      },
+      "license": "BSD-3-Clause"
+    },
+    "abnativ2": {
+      "enabled": true,
+      "integration_state": "ready",
+      "version": "2.0.8",
+      "python": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/abnativ2/bin/python",
+      "timeout_seconds": 1800,
+      "required_paths": [
+        "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/abnativ2/bin/abnativ",
+        "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/abnativ2/bin/hmmscan",
+        "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/abnativ2/lib/python3.11/site-packages/anarci"
+      ],
+      "required_files": [
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/weights/abnativ2/vh2_model.ckpt",
+          "minimum_bytes": 1094871186,
+          "sha256": "4b2900a4f7e6612e2039f0ef0e3aa4c652df883dbdbffce6c0b60f8d0019993c"
+        },
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/weights/abnativ2/vhh2_model.ckpt",
+          "minimum_bytes": 1094871570,
+          "sha256": "f2cea1103a9da73ff1665c017df54146eca1bc853d94d3cd95db0121269b4020"
+        }
+      ],
+      "parameters": {
+        "humanness_model": "VH2",
+        "vhh_preservation_model": "VHH2",
+        "ncpu": 4
+      },
+      "thresholds": {
+        "vh2_nativeness_warning": 0.8
+      },
+      "paths": {},
+      "environment": {
+        "ABNATIV_MODELS_DIR": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/weights/abnativ2",
+        "MPLCONFIGDIR": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/cache/matplotlib",
+        "PATH": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/abnativ2/bin:/usr/bin:/bin"
+      },
+      "source": {
+        "package": "https://pypi.org/project/abnativ/2.0.8/",
+        "repository": "https://gitlab.doc.ic.ac.uk/sormanni-lab/abnativ",
+        "weights": "https://doi.org/10.5281/zenodo.17295347",
+        "anarci_dependency": "https://anaconda.org/bioconda/anarci/2024.05.21",
+        "paper_v1": "https://doi.org/10.1038/s42256-023-00778-3",
+        "paper_v2": "https://doi.org/10.1101/2025.10.31.685806"
+      },
+      "license": "CC-BY-NC-SA-4.0_noncommercial"
+    },
+    "esmc_sequence_risk": {
+      "enabled": true,
+      "integration_state": "ready",
+      "version": "ESM-C-600M-2024-12-v0",
+      "decision_role": "shadow",
+      "batch_prepare": true,
+      "python": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/envs/esmc600m/bin/python",
+      "timeout_seconds": 21600,
+      "required_paths": [],
+      "required_files": [
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/weights/esmc600m/esmc_600m_2024_12_v0.pth",
+          "minimum_bytes": 2300275866,
+          "sha256": "8ef856e1a237ee3f995442df997a962e70057faadecf38fc0c8561bd3c2f4324"
+        },
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/processed/esmc_shadow/heads/tm_v1/head.json",
+          "minimum_bytes": 96000,
+          "sha256": "8279b3a86d9f39fff18410921979d0a0dcfed1a61001e73cf3449854ddbbd3b0"
+        },
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/processed/esmc_shadow/heads/domain_v1/head.json",
+          "minimum_bytes": 282000,
+          "sha256": "5b96460d2c15928fbd65def9a49fc16eda650179525dbd60b7ccd527b18e8c13"
+        },
+        {
+          "path": "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/processed/esmc_shadow/heads/expression_transfer_v1/head.json",
+          "minimum_bytes": 261000,
+          "sha256": "5d96e179b4deec0d33328a1fbdbf19f0ae319a4b79f7efa7a8f64aca63cdeb4f"
+        }
+      ],
+      "parameters": {
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "layer": 27,
+        "pooling": "mean_non_special_residues",
+        "pll_mode": "masked_marginal",
+        "pll_batch_size": 128,
+        "anomaly_top_k": 10,
+        "use_flash_attn": false,
+        "calibration_state": "empirical_reference_v1_with_task_heads_v1"
+      },
+      "thresholds": {},
+      "paths": {
+        "checkpoint": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/weights/esmc600m/esmc_600m_2024_12_v0.pth",
+        "cache_root": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/cache/esmc600m/sequence_risk",
+        "reference_artifact": "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/processed/esmc_shadow/reference_v1.esmc_calibration.npz",
+        "reference_manifest": "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/processed/esmc_shadow/reference_v1.esmc_calibration.json",
+        "task_heads": {
+          "thermostability": {
+            "artifact": "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/processed/esmc_shadow/heads/tm_v1/head.json",
+            "sha256": "8279b3a86d9f39fff18410921979d0a0dcfed1a61001e73cf3449854ddbbd3b0"
+          },
+          "source_domain": {
+            "artifact": "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/processed/esmc_shadow/heads/domain_v1/head.json",
+            "sha256": "5b96460d2c15928fbd65def9a49fc16eda650179525dbd60b7ccd527b18e8c13"
+          },
+          "expression_transfer": {
+            "artifact": "/vepfs-mlp2/queue010/20262203012/PULSE_project/DrugDesign-agent-vhh/data/processed/esmc_shadow/heads/expression_transfer_v1/head.json",
+            "sha256": "5d96e179b4deec0d33328a1fbdbf19f0ae319a4b79f7efa7a8f64aca63cdeb4f"
+          }
+        }
+      },
+      "environment": {
+        "HF_HOME": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/cache/esmc600m/huggingface",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TMPDIR": "/vepfs-mlp2/queue010/20262203012/PULSE_model_runtime/DrugDesign-agent-vhh/cache/esmc600m/tmp"
+      },
+      "source": {
+        "official_repository": "https://github.com/Biohub/esm",
+        "official_model_repository": "https://huggingface.co/biohub/esmc-600m-2024-12",
+        "repository_file": "data/weights/esmc_600m_2024_12_v0.pth",
+        "paper": "https://biohub.ai/papers/esm_protein.pdf",
+        "transport_note": "Reused exact verified official bytes already present under the same remote account; hard-linked into the external model runtime"
+      },
+      "license": "MIT_with_third_party_notices"
+    },
+    "netmhciipan43": {
+      "enabled": true,
+      "integration_state": "ready",
+      "version": "4.3k",
+      "python": "/root/miniconda3/bin/python3",
+      "timeout_seconds": 3600,
+      "required_paths": [],
+      "parameters": {
+        "backend": "dtu_web",
+        "allow_external_sequence_upload": false,
+        "external_upload_candidate_allowlist": [],
+        "allele_panel_name": "IEDB_26_frequent_global_HLA_II",
+        "allele_panel_status": "provisional_global_reference_panel",
+        "alleles": [
+          "DRB1_0101",
+          "DRB1_0301",
+          "DRB1_0401",
+          "DRB1_0405",
+          "DRB1_0701",
+          "DRB1_0802",
+          "DRB1_0901",
+          "DRB1_1101",
+          "DRB1_1201",
+          "DRB1_1302",
+          "DRB1_1501",
+          "DRB3_0101",
+          "DRB3_0202",
+          "DRB4_0101",
+          "DRB5_0101",
+          "HLA-DQA10501-DQB10201",
+          "HLA-DQA10501-DQB10301",
+          "HLA-DQA10301-DQB10302",
+          "HLA-DQA10401-DQB10402",
+          "HLA-DQA10101-DQB10501",
+          "HLA-DQA10102-DQB10602",
+          "HLA-DPA10201-DPB10101",
+          "HLA-DPA10103-DPB10201",
+          "HLA-DPA10103-DPB10401",
+          "HLA-DPA10301-DPB10402",
+          "HLA-DPA10201-DPB10501"
+        ],
+        "peptide_length": 15,
+        "web_max_alleles_per_submission": 15,
+        "web_request_timeout_seconds": 90,
+        "web_poll_interval_seconds": 10,
+        "web_job_timeout_seconds": 1800
+      },
+      "thresholds": {
+        "strong_binder_rank": 1.0,
+        "weak_binder_rank": 5.0,
+        "strong_binder_count_warning": 1
+      },
+      "paths": {
+        "web_submit_url": "https://services.healthtech.dtu.dk/cgi-bin/webface2.fcgi",
+        "web_result_url_template": "https://services.healthtech.dtu.dk/cgi-bin/webface2.cgi?jobid={job_id}&wait=20",
+        "web_configfile": "/var/www/services/services/NetMHCIIpan-4.3/webface.cf"
+      },
+      "source": {
+        "service": "https://services.healthtech.dtu.dk/services/NetMHCIIpan-4.3/",
+        "academic_download": "https://services.healthtech.dtu.dk/software.php",
+        "paper": "https://doi.org/10.1126/sciadv.adj6367",
+        "global_allele_panel_paper": "https://doi.org/10.1016/j.jim.2015.03.022"
+      },
+      "license": "DTU_web_service_terms_not_explicitly_verified"
+    }
+  },
+  "selection": {
+    "method": "pareto_then_sequence_diversity",
+    "weighted_total_score_used": false,
+    "max_candidates": 50,
+    "minimum_sequence_distance": 0.08,
+    "objectives": []
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "output_fasta": "data/processed/esmc_shadow/reference_v1.fasta",
+  "strata": [
+    {
+      "stratum": "natural_camelid_vhh",
+      "path": "data/raw/esmc_shadow/tnp_29dcac72f1380e8538e8870f45a699d3c6156162/sequences/vhh_oas.fasta",
+      "sample_count": 192,
+      "molecular_format": "camelid_VHH_repertoire_sequence",
+      "source_url": "https://opig.stats.ox.ac.uk/webapps/oas/"
+    },
+    {
+      "stratum": "human_vh",
+      "path": "data/raw/esmc_shadow/tnp_29dcac72f1380e8538e8870f45a699d3c6156162/sequences/vh_oas.fasta",
+      "sample_count": 192,
+      "molecular_format": "human_VH_repertoire_sequence",
+      "source_url": "https://opig.stats.ox.ac.uk/webapps/oas/"
+    },
+    {
+      "stratum": "clinical_vhh",
+      "path": "data/raw/esmc_shadow/tnp_29dcac72f1380e8538e8870f45a699d3c6156162/sequences/vhh_tsd.fasta",
+      "sample_count": 36,
+      "molecular_format": "clinical_stage_VHH",
+      "source_url": "https://opig.stats.ox.ac.uk/webapps/therasabdab/"
+    },
+    {
+      "stratum": "published_vhh",
+      "path": "data/raw/esmc_shadow/tnp_29dcac72f1380e8538e8870f45a699d3c6156162/sequences/vhh_pdn_lit.fasta",
+      "sample_count": 96,
+      "molecular_format": "published_VHH",
+      "source_url": "https://opig.stats.ox.ac.uk/webapps/plabdab-nano/"
+    },
+    {
+      "stratum": "patent_vhh",
+      "path": "data/raw/esmc_shadow/tnp_29dcac72f1380e8538e8870f45a699d3c6156162/sequences/vhh_pdn_pat.fasta",
+      "sample_count": 96,
+      "molecular_format": "patent_VHH",
+      "source_url": "https://opig.stats.ox.ac.uk/webapps/plabdab-nano/"
+    },
+    {
+      "stratum": "structure_vhh",
+      "path": "data/raw/esmc_shadow/tnp_29dcac72f1380e8538e8870f45a699d3c6156162/sequences/vhh_pdn_struc.fasta",
+      "sample_count": 96,
+      "molecular_format": "structure_resolved_VHH",
+      "source_url": "https://opig.stats.ox.ac.uk/webapps/plabdab-nano/"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.fasta text eol=lf
+*.csv text eol=lf
+
+*.gz binary
+*.tar binary
+*.tar.gz binary
+*.xlsx binary
+*.npz binary
+*.pt binary
+*.pth binary
+*.ckpt binary
+*.safetensors binary

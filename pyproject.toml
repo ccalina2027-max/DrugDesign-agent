@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drugdesign-agent-vhh"
+version = "0.2.0"
+description = "Traceable multi-property evaluation agent for monomeric VHH candidates blocking PVRIG-PVRL2."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary research project" }
+authors = [
+  { name = "PULSE Project" }
+]
+dependencies = []
+
+[project.scripts]
+drugdesign-agent-vhh = "drug_agent_vhh.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.unittest]
+start-directory = "tests"
+
+[tool.ruff]
+line-length = 100
